@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iUnlockCare — Официальная помощь при блокировке iCloud</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #121215;
+      --surface-2: #1c1c21;
+      --text: #f5f5f7;
+      --muted: #a1a1aa;
+      --border: rgba(255, 255, 255, 0.12);
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --green: #10b981;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(245, 158, 11, 0.28);
+      --amber-text: #fbbf24;
+    }
+
+    body.light {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --surface-2: #eef0f3;
+      --text: #1d1d1f;
+      --muted: #52525b;
+      --border: rgba(0, 0, 0, 0.1);
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --green: #059669;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(217, 119, 6, 0.3);
+      --amber-text: #b45309;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button, a {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(18, 18, 21, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    body.light .topbar {
+      background: rgba(255, 255, 255, 0.86);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 0;
+      text-align: left;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #0071e3, #38bdf8);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 17px;
+      display: block;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+    }
+
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 999px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    main {
+      flex: 1;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 44px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(0, 113, 227, 0.14);
+      color: #38bdf8;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    body.light .pill {
+      color: #0071e3;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.5vw, 34px);
+      line-height: 1.15;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--muted);
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-num {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+    }
+
+    .phone-card {
+      max-width: 340px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 34px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .lock-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: rgba(239, 68, 68, 0.14);
+      color: #ef4444;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .meta-box {
+      background: var(--surface-2);
+      border-radius: 16px;
+      padding: 14px;
+      margin: 16px 0;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(0, 113, 227, 0.15);
+      color: #38bdf8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    body.light .step-num {
+      color: #0071e3;
+    }
+
+    .warning-box {
+      margin-top: 28px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 24px;
+      padding: 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .warning-title {
+      color: var(--amber-text);
+      font-weight: 700;
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .price-card {
+      max-width: 720px;
+      margin: 24px auto 0;
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: 28px;
+      padding: 32px;
+    }
+
+    .price-val {
+      font-size: clamp(38px, 6vw, 56px);
+      font-weight: 800;
+      margin: 16px 0;
+      color: var(--text);
+    }
+
+    .features-list {
+      list-style: none;
+      padding: 18px 0;
+      margin: 18px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px 18px;
+      font-size: 14px;
+    }
+
+    .stars {
+      color: #fbbf24;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .review-author {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .contact-card {
+      max-width: 640px;
+      margin: 24px auto 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 32px;
+      text-align: center;
+    }
+
+    .handle {
+      font-size: clamp(22px, 4vw, 32px);
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: #38bdf8;
+      margin: 8px 0 20px;
+      word-break: break-all;
+    }
+
+    body.light .handle {
+      color: #0071e3;
+    }
+
+    .copy-status {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--green);
+      font-weight: 600;
+      min-height: 20px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand" data-open-tab="home">
+        <span class="brand-badge">iU</span>
+        <span>
+          <span class="brand-title">iUnlockCare</span>
+          <span class="brand-sub">Восстановление iCloud</span>
+        </span>
+      </button>
+
+      <nav class="tabs-bar" aria-label="Разделы сайта">
+        <button type="button" class="tab-btn active" data-open-tab="home">Главная</button>
+        <button type="button" class="tab-btn" data-open-tab="pricing">Прайс-лист</button>
+        <button type="button" class="tab-btn" data-open-tab="reviews">Отзывы</button>
+        <button type="button" class="tab-btn" data-open-tab="contact">Связь с менеджером</button>
+      </nav>
+
+      <div class="actions">
+        <button type="button" class="btn-secondary" id="themeBtn">Светлая тема</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="panel-home" class="tab-panel active">
+      <div class="hero">
+        <div>
+          <span class="pill">Официальная помощь при блокировке активации</span>
+          <h1>Заблокировали iPhone мошенники? Вернём полный доступ.</h1>
+          <p>
+            Если вы ввели чужой Apple ID ради игры, приложения или по подсказке злоумышленников, а устройство перевели в режим пропажи с требованием выкупа — не платите вымогателям. Мы помогаем отвязать чужую учётную запись и вернуть полноценную работу смартфона.
+          </p>
+          <div class="hero-cta">
+            <button type="button" class="btn-primary" data-open-tab="contact">Связаться с менеджером</button>
+            <button type="button" class="btn-secondary" data-open-tab="pricing">Прайс-лист — 7.999 ₽</button>
+          </div>
+          <div class="stats">
+            <div>
+              <div class="stat-num">7.999 ₽</div>
+              <div class="stat-label">Единая цена</div>
+            </div>
+            <div>
+              <div class="stat-num">98.4%</div>
+              <div class="stat-label">Успешных кейсов</div>
+            </div>
+            <div>
+              <div class="stat-num">100%</div>
+              <div class="stat-label">Без вскрытия</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone-card">
+          <div class="lock-icon">!</div>
+          <h3>iPhone заблокирован владельцем</h3>
+          <p style="font-size: 13px;">Устройство привязано к чужому Apple ID (s*****@icloud.com).</p>
+          <div class="meta-box">
+            <div class="meta-row">
+              <span>Статус:</span>
+              <strong style="color: #ef4444;">Режим пропажи</strong>
+            </div>
+            <div class="meta-row">
+              <span>Решение:</span>
+              <strong style="color: #10b981;">Снятие привязки</strong>
+            </div>
+          </div>
+          <button type="button" class="btn-primary" style="width: 100%;" data-open-tab="contact">Перейти к менеджеру</button>
+        </div>
+      </div>
+
+      <h2>Как работает сервис</h2>
+      <p>Работаем дистанционно — везти устройство в мастерскую или передавать курьером не требуется.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Отвязка чужого Apple ID</h3>
+          <p style="font-size: 14px;">Убираем привязку чужой учётной записи, чтобы вы могли зайти в свой личный аккаунт и пользоваться устройством.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Полный функционал iOS</h3>
+          <p style="font-size: 14px;">Сохраняются связь, мобильный интернет, Face ID / Touch ID, App Store и штатные обновления системы.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>iPhone и iPad</h3>
+          <p style="font-size: 14px;">Помогаем с моделями iPhone и iPad после столкновения с мошенниками и вымогателями.</p>
+        </div>
+      </div>
+
+      <div class="warning-box">
+        <div style="max-width: 720px;">
+          <div class="warning-title">Не переводите деньги вымогателям</div>
+          <p style="margin: 0; font-size: 14px;">
+            После оплаты выкупа злоумышленники чаще всего не отдают доступ и требуют повторный перевод. Сразу обращайтесь к менеджеру сервиса.
+          </p>
+        </div>
+        <button type="button" class="btn-primary" data-open-tab="contact">Написать менеджеру</button>
+      </div>
+    </section>
+
+    <section id="panel-pricing" class="tab-panel">
+      <div style="text-align: center; max-width: 640px; margin: 0 auto;">
+        <span class="pill">Прайс-лист</span>
+        <h2>Фиксированная стоимость без скрытых доплат</h2>
+        <p>Единый тариф для разблокировки устройства после действий мошенников.</p>
+      </div>
+
+      <div class="price-card">
+        <span class="pill">Всё включено</span>
+        <h3>Полная разблокировка iCloud</h3>
+        <p style="font-size: 14px;">Снятие блокировки активации и восстановление доступа к устройству</p>
+        <div class="price-val">7.999 ₽</div>
+        <ul class="features-list">
+          <li>✓ Любые модели iPhone и iPad</li>
+          <li>✓ Отвязка чужого Apple ID</li>
+          <li>✓ Снятие сообщения режима пропажи</li>
+          <li>✓ Вход под вашим Apple ID</li>
+          <li>✓ Сопровождение менеджера</li>
+          <li>✓ Без скрытых комиссий</li>
+        </ul>
+        <button type="button" class="btn-primary" data-open-tab="contact">Оформить через менеджера за 7.999 ₽</button>
+      </div>
+    </section>
+
+    <section id="panel-reviews" class="tab-panel">
+      <span class="pill">Отзывы клиентов</span>
+      <h2>Истории восстановления доступа</h2>
+      <p>Что говорят клиенты, которые столкнулись с блокировкой iCloud от мошенников.</p>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="stars">★★★★★</div>
+          <p style="font-size: 14px;">
+            «Скачивал игру через чужой аккаунт, телефон ушёл в режим пропажи и потребовали выкуп. Обратился сюда — цена фиксированная 7.999 ₽, доступ вернули, вошёл в свой iCloud».
+          </p>
+          <div class="review-author">Артём К. • iPhone 15 Pro</div>
+        </article>
+
+        <article class="card">
+          <div class="stars">★★★★★</div>
+          <p style="font-size: 14px;">
+            «Ввели чужой Apple ID ради приложения, устройство заблокировалось. Всё сделали удалённо за 7.999 ₽ без лишних доплат и задержек».
+          </p>
+          <div class="review-author">Екатерина В. • iPhone 14</div>
+        </article>
+
+        <article class="card">
+          <div class="stars">★★★★★</div>
+          <p style="font-size: 14px;">
+            «Менеджер @unlock_apple_manaher всё подробно подсказал. После разблокировки связь, Face ID и обновления iOS работают как надо».
+          </p>
+          <div class="review-author">Дмитрий С. • iPhone 13 Pro Max</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="panel-contact" class="tab-panel">
+      <div style="text-align: center; max-width: 620px; margin: 0 auto;">
+        <span class="pill">Связь с менеджером</span>
+        <h2>Напишите менеджеру в Telegram</h2>
+        <p>Стоимость разблокировки: <strong>7.999 ₽</strong>. Менеджер подскажет дальнейшие шаги.</p>
+      </div>
+
+      <div class="contact-card">
+        <div style="font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase;">Контакт менеджера</div>
+        <div class="handle">@unlock_apple_manaher</div>
+        <div class="hero-cta" style="justify-content: center;">
+          <a class="btn-primary" href="https://t.me/unlock_apple_manaher" target="_blank" rel="noopener noreferrer">Открыть в Telegram</a>
+          <button type="button" class="btn-secondary" id="copyHandleBtn">Скопировать юзернейм</button>
+        </div>
+        <div class="copy-status" id="copyStatus"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    iUnlockCare • Разблокировка от мошенников iCloud — 7.999 ₽ • @unlock_apple_manaher
+  </footer>
+
+  <script>
+    (function () {
+      var tabButtons = document.querySelectorAll('[data-open-tab]');
+      var tabPanels = {
+        home: document.getElementById('panel-home'),
+        pricing: document.getElementById('panel-pricing'),
+        reviews: document.getElementById('panel-reviews'),
+        contact: document.getElementById('panel-contact')
+      };
+      var navButtons = document.querySelectorAll('.topbar .tab-btn');
+      var themeBtn = document.getElementById('themeBtn');
+      var copyHandleBtn = document.getElementById('copyHandleBtn');
+      var copyStatus = document.getElementById('copyStatus');
+
+      function setActiveTab(name) {
+        if (!tabPanels[name]) return;
+
+        Object.keys(tabPanels).forEach(function (key) {
+          tabPanels[key].classList.remove('active');
+        });
+        tabPanels[name].classList.add('active');
+
+        navButtons.forEach(function (btn) {
+          if (btn.getAttribute('data-open-tab') === name) {
+            btn.classList.add('active');
+          } else {
+            btn.classList.remove('active');
+          }
+        });
+
+        window.scrollTo(0, 0);
+      }
+
+      for (var i = 0; i < tabButtons.length; i++) {
+        tabButtons[i].addEventListener('click', function () {
+          var targetTab = this.getAttribute('data-open-tab');
+          setActiveTab(targetTab);
+        });
+      }
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          document.body.classList.toggle('light');
+          themeBtn.textContent = document.body.classList.contains('light') ? 'Тёмная тема' : 'Светлая тема';
+        });
+      }
+
+      if (copyHandleBtn) {
+        copyHandleBtn.addEventListener('click', function () {
+          var text = '@unlock_apple_manaher';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              copyStatus.textContent = 'Скопировано: ' + text;
+            }).catch(function () {
+              copyStatus.textContent = 'Юзернейм: ' + text;
+            });
+          } else {
+            copyStatus.textContent = 'Юзернейм: ' + text;
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
